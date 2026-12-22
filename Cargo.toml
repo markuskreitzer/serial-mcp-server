@@ -2,6 +2,7 @@
 name = "serial-mcp-server"
 version = "0.1.0"
 edition = "2021"
+rust-version = "1.88"
 authors = ["adancurusul <adancurusul@gmail.com>"]
 description = "A comprehensive MCP server for serial port communication"
 license = "MIT"

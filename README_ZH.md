@@ -1,7 +1,7 @@
 # 串口 MCP 服务器
 
-[![Rust](https://img.shields.io/badge/rust-1.70+-orange.svg)](https://rust-lang.org)
-[![RMCP](https://img.shields.io/badge/RMCP-0.3.2-blue.svg)](https://github.com/modelcontextprotocol/rust-sdk)
+[![Rust](https://img.shields.io/badge/rust-1.88+-orange.svg)](https://rust-lang.org)
+[![RMCP](https://img.shields.io/badge/RMCP-2.2.0-blue.svg)](https://github.com/modelcontextprotocol/rust-sdk)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 专业的模型上下文协议 (MCP) 串口通信服务器。为 AI 助手提供包括嵌入式系统、IoT 设备和硬件调试在内的全面串口通信功能，支持真实硬件集成。
@@ -44,7 +44,7 @@
 - **USB线**: 用于连接设备到PC
 
 **软件要求:**
-- Rust 1.70+ 
+- Rust 1.88+
 - 串口设备驱动程序（大多数系统自动检测）
 
 ### 安装

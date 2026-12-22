@@ -3,10 +3,9 @@
 //! This implementation follows the official rust-sdk patterns for proper tool registration
 
 use std::sync::Arc;
-use std::future::Future;
 use rmcp::{
     tool, tool_handler, tool_router, ServerHandler,
-    handler::server::{router::tool::ToolRouter, tool::Parameters},
+    handler::server::{router::tool::ToolRouter, wrapper::Parameters},
     model::*,
     ErrorData as McpError,
     service::RequestContext,
@@ -63,7 +62,7 @@ impl SerialHandler {
                     format!("Found {} serial ports:\n{}", ports.len(), port_list)
                 };
                 
-                Ok(CallToolResult::success(vec![Content::text(message)]))
+                Ok(CallToolResult::success(vec![ContentBlock::text(message)]))
             }
             Err(e) => {
                 error!("Failed to list serial ports: {}", e);
@@ -87,7 +86,7 @@ impl SerialHandler {
                     connection_id, config.port, config.baud_rate
                 );
                 
-                Ok(CallToolResult::success(vec![Content::text(message)]))
+                Ok(CallToolResult::success(vec![ContentBlock::text(message)]))
             }
             Err(e) => {
                 error!("Failed to open serial connection to {}: {}", config.port, e);
@@ -105,7 +104,7 @@ impl SerialHandler {
             Ok(()) => {
                 info!("Closed serial connection {}", args.connection_id);
                 let message = format!("Serial connection closed\nConnection ID: {}", args.connection_id);
-                Ok(CallToolResult::success(vec![Content::text(message)]))
+                Ok(CallToolResult::success(vec![ContentBlock::text(message)]))
             }
             Err(e) => {
                 error!("Failed to close connection {}: {}", args.connection_id, e);
@@ -147,7 +146,7 @@ impl SerialHandler {
                     "Data sent successfully\nConnection ID: {}\nBytes written: {}\nData: {:?}",
                     args.connection_id, bytes_written, args.data
                 );
-                Ok(CallToolResult::success(vec![Content::text(message)]))
+                Ok(CallToolResult::success(vec![ContentBlock::text(message)]))
             }
             Err(e) => {
                 error!("Failed to write to connection {}: {}", args.connection_id, e);
@@ -196,7 +195,7 @@ impl SerialHandler {
                             )
                         };
                         
-                        Ok(CallToolResult::success(vec![Content::text(message)]))
+                        Ok(CallToolResult::success(vec![ContentBlock::text(message)]))
                     }
                     Err(e) => {
                         error!("Failed to encode read data: {}", e);
@@ -213,7 +212,7 @@ impl SerialHandler {
                             "Read timeout\nConnection ID: {}\nTimeout: {}ms\nBytes read: 0",
                             args.connection_id, args.timeout_ms.unwrap_or(1000)
                         );
-                        Ok(CallToolResult::success(vec![Content::text(message)]))
+                        Ok(CallToolResult::success(vec![ContentBlock::text(message)]))
                     }
                     _ => {
                         error!("Failed to read from connection {}: {}", args.connection_id, e);
@@ -226,20 +225,17 @@ impl SerialHandler {
     }
 }
 
-#[tool_handler]
+#[tool_handler(router = self.tool_router)]
 impl ServerHandler for SerialHandler {
     fn get_info(&self) -> ServerInfo {
-        ServerInfo {
-            protocol_version: ProtocolVersion::V_2024_11_05,
-            capabilities: ServerCapabilities::builder().enable_tools().build(),
-            server_info: Implementation::from_build_env(),
-            instructions: Some("A serial port communication MCP server. Use list_ports to discover available serial ports, then open connections to communicate with serial devices.".to_string()),
-        }
+        ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+            .with_protocol_version(ProtocolVersion::V_2024_11_05)
+            .with_instructions("A serial port communication MCP server. Use list_ports to discover available serial ports, then open connections to communicate with serial devices.")
     }
 
     async fn initialize(
         &self,
-        _request: InitializeRequestParam,
+        _request: InitializeRequestParams,
         _context: RequestContext<RoleServer>,
     ) -> Result<InitializeResult, McpError> {
         info!("Serial MCP server initialized");

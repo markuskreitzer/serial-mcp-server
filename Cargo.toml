@@ -2,6 +2,7 @@
 name = "serial-mcp-server"
 version = "0.1.0"
 edition = "2021"
+rust-version = "1.88"
 authors = ["adancurusul <adancurusul@gmail.com>"]
 description = "A comprehensive MCP server for serial port communication"
 license = "MIT"
@@ -12,7 +13,7 @@ categories = ["development-tools", "embedded"]
 
 [dependencies]
 # MCP SDK
-rmcp = { version = "0.3.2", features = ["server", "macros", "transport-io"] }
+rmcp = { version = "2.0.0", features = ["server", "macros", "transport-io"] }
 
 # Core serial communication
 serialport = "4.5"

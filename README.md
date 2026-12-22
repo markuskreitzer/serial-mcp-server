@@ -1,7 +1,7 @@
 # Serial MCP Server
 
-[![Rust](https://img.shields.io/badge/rust-1.70+-orange.svg)](https://rust-lang.org)
-[![RMCP](https://img.shields.io/badge/RMCP-0.3.2-blue.svg)](https://github.com/modelcontextprotocol/rust-sdk)
+[![Rust](https://img.shields.io/badge/rust-1.88+-orange.svg)](https://rust-lang.org)
+[![RMCP](https://img.shields.io/badge/RMCP-2.2.0-blue.svg)](https://github.com/modelcontextprotocol/rust-sdk)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 A professional Model Context Protocol (MCP) server for serial port communication. Provides AI assistants with comprehensive serial communication capabilities for embedded systems, IoT devices, and hardware debugging with real hardware integration.
@@ -44,7 +44,7 @@ A professional Model Context Protocol (MCP) server for serial port communication
 - **USB Cables**: For connecting device to PC
 
 **Software Requirements:**
-- Rust 1.70+ 
+- Rust 1.88+
 - Serial device drivers (automatically detected on most systems)
 
 ### Installation
